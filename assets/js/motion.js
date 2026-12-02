@@ -2,7 +2,8 @@
 
    Every piece is a still picture drawn as a pure function of one number, p, from 0 to 1.
    p only ever grows (it is latched), so each piece plays once and then rests as its
-   finished picture. Scrolling back never replays it.
+   finished picture. Scrolling back never replays it. The one exception is the Home
+   genome piece, which loops after its first assembly on his word (1:56 PM 2026-12-02).
 
    How p moves, decided per piece when the page loads:
    - below the fold: p follows the reader's scroll, from where the piece first sits
@@ -40,6 +41,11 @@
      and the whole thing turns a little as it settles into a double helix. */
   PIECES.genome = {
     duration: 3.2,
+    /* The one exception to play-once, on his word (1:56 PM 2026-12-02): after the first
+       assembly it loops. Each cycle: hold the helix, ease back to the point cloud, hold,
+       reassemble. 4 + 3.5 + 1.5 + 3.5 = 12.5 s, slow on purpose. It pauses off screen and
+       in a hidden tab. Reduced motion never starts it. */
+    loop: { hold: 4, apart: 3.5, rest: 1.5, together: 3.5 },
     init: function (W, H) {
       var r = rng(29), lam = Math.max(110, Math.min(170, W / 4.6)), pts = [[], []], step = W < 480 ? 6 : 5;
       for (var s = 0; s < 2; s++) {
@@ -348,6 +354,32 @@
     if (!active.some(function (x) { return x.mode === 'scroll'; }) && listening) {
       window.removeEventListener('scroll', onScroll); listening = false;
     }
+    if (it.piece.loop && !reduce) startLoop(it);
+  }
+
+  /* the genome loop: one rAF loop on one canvas, running only while the band is on screen
+     and the tab is visible */
+  function startLoop(it) {
+    var L = it.piece.loop, T = L.hold + L.apart + L.rest + L.together, t = 0, seen = true, lr = 0, lt = 0;
+    function at(t) {
+      if (t < L.hold) return 1;
+      t -= L.hold; if (t < L.apart) return 1 - smooth(0, 1, t / L.apart);
+      t -= L.apart; if (t < L.rest) return 0;
+      t -= L.rest; return smooth(0, 1, t / L.together);
+    }
+    function tick(now) {
+      t = (t + Math.min(0.05, (now - lt) / 1000)) % T; lt = now;
+      var q = at(t); if (q !== it.p) { it.p = q; paint(it); }   /* no redraw during the holds */
+      lr = requestAnimationFrame(tick);
+    }
+    function update() {
+      var go = seen && !document.hidden;
+      if (go && !lr) { lt = performance.now(); lr = requestAnimationFrame(tick); }
+      if (!go && lr) { cancelAnimationFrame(lr); lr = 0; }
+    }
+    new IntersectionObserver(function (es) { seen = es[0].isIntersecting; update(); }).observe(it.host);
+    document.addEventListener('visibilitychange', update);
+    update();
   }
 
   function frame(now) {
@@ -383,7 +415,7 @@
       var it = { host: host, c: c, g: c.getContext('2d'), piece: piece, p: 0, target: 0, W: 0, H: 0 };
       items.push(it);
       var rect = host.getBoundingClientRect();
-      if (reduce || rect.bottom < 0) { it.p = 1; it.done = true; }
+      if (reduce || rect.bottom < 0) { it.p = 1; it.done = true; it.loopNow = !reduce && piece.loop; }
       else {
         it.from = Math.min(rect.top, vh * 0.92); it.to = vh * 0.3;
         it.mode = it.from - it.to < vh * 0.22 ? 'once' : 'scroll';
@@ -391,6 +423,7 @@
         active.push(it);
       }
       size(it);
+      if (it.loopNow) startLoop(it);
       if ('ResizeObserver' in window) new ResizeObserver(function () { size(it); }).observe(host);
     });
     active.forEach(function (it) {
