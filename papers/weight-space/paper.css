@@ -1,5 +1,5 @@
 /* The weight-space paper page: the site's academic.css plus a wider reading column,
-   paper floats, interactive panels and scroll reveal. Light only, like the rest of the site. */
+   paper floats and interactive panels. Panels move only when the reader drives them. Light only, like the rest of the site. */
 
 .paper { --col: 760px; max-width: var(--col); padding-bottom: 0; }
 .paper p { hyphens: manual; -webkit-hyphens: manual; }
@@ -62,11 +62,6 @@ a.frame:focus-visible { outline: 2px solid var(--link-hover); outline-offset: 2p
 .tip .tip-c { color: #c9d4e3; }
 .tip .tip-v { font-size: 18px; font-weight: 600; font-variant-numeric: tabular-nums; }
 
-/* scroll reveal */
-.reveal { transition: opacity .7s ease, transform .7s ease; }
-.js-reveal .reveal:not(.in) { opacity: 0; transform: translateY(18px); }
-@media (prefers-reduced-motion: reduce) { .reveal { transition: none; } .js-reveal .reveal:not(.in) { opacity: 1; transform: none; } }
-
 /* interactive panels */
 .widget { margin: 26px 0 28px; }
 .w-frame { padding: var(--frame-p); }
@@ -111,9 +106,9 @@ a.frame:focus-visible { outline: 2px solid var(--link-hover); outline-offset: 2p
   transition: background .4s, border-color .4s, transform .2s; }
 .chip-name { font-weight: 600; }
 .chip-tag { font-size: 13px; color: var(--muted); }
-.chips.lit .chip.yes { background: #eaf0f7; border-color: #9fb3cc; }
-.chips.lit .chip.no { background: #f5f6f8; border-color: #d5d9de; }
-.chips.lit .chip.yes .chip-tag { color: var(--link); }
+.chips .chip.yes { background: #eaf0f7; border-color: #9fb3cc; }
+.chips .chip.no { background: #f5f6f8; border-color: #d5d9de; }
+.chips .chip.yes .chip-tag { color: var(--link); }
 .chip.origin .chip-name::after { content: " (origin)"; font-weight: 400; color: var(--muted); }
 .chip.on { box-shadow: 0 0 0 1.5px var(--link) inset; }
 .chip-info { min-height: 1.6em; margin-bottom: 0; }
@@ -205,18 +200,14 @@ a.frame:focus-visible { outline: 2px solid var(--link-hover); outline-offset: 2p
 .db-lab { font-size: 14px; color: #333; line-height: 1.25; padding-bottom: 1px; }
 .db-track { position: relative; height: 36px; margin: 0 22px 0 14px; }
 .db-track::before { content: ""; position: absolute; left: 0; right: 0; bottom: 6px; border-top: 1px dashed #d3d9e0; }
-.db-seg { position: absolute; bottom: 5.5px; height: 2px; background: var(--link); left: min(var(--a), var(--b)); width: calc(max(var(--a), var(--b)) - min(var(--a), var(--b)));
-  transition: left .9s cubic-bezier(.2,.7,.2,1), width .9s cubic-bezier(.2,.7,.2,1); }
+.db-seg { position: absolute; bottom: 5.5px; height: 2px; background: var(--link); left: min(var(--a), var(--b)); width: calc(max(var(--a), var(--b)) - min(var(--a), var(--b))); }
 .db-pt { position: absolute; bottom: 0; width: 13px; height: 13px; margin-left: -6.5px; border-radius: 50%; }
 .db-before { left: var(--a); border: 2px solid #8a96a6; background: #fff; }
-.db-after { left: var(--b); background: var(--link); transition: left .9s cubic-bezier(.2,.7,.2,1); }
+.db-after { left: var(--b); background: var(--link); }
 .db-v { position: absolute; bottom: 16px; left: 50%; transform: translateX(-50%); font-size: 14px; font-variant-numeric: tabular-nums; color: var(--muted); white-space: nowrap; }
 .db-after .db-v { color: var(--link); font-weight: 600; font-size: 16px; }
-.js-reveal .ga:not(.in) .db-after { left: var(--a); }
-.js-reveal .ga:not(.in) .db-seg { width: 0; left: var(--a); }
 .ga-limit { margin: 6px 0 0; font-size: 14px; color: #333; }
 .ga-limit span { font-size: 12px; letter-spacing: .06em; text-transform: uppercase; color: #9a4a26; font-weight: 600; margin-right: 8px; }
-@media (prefers-reduced-motion: reduce) { .db-seg, .db-after { transition: none; } .js-reveal .ga:not(.in) .db-after { left: var(--b); } }
 @media (max-width: 640px) {
   .ga-frame { grid-template-columns: 1fr; gap: 14px; padding: 16px 14px; }
   .ga-flow { display: grid; grid-template-columns: 1fr; }

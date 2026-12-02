@@ -43,13 +43,6 @@
     pick(start || 0);
     return pick;
   }
-  function onVisible(node, fn) {
-    if (!('IntersectionObserver' in window)) { fn(); return; }
-    var io = new IntersectionObserver(function (es) {
-      es.forEach(function (e) { if (e.isIntersecting) { io.disconnect(); fn(); } });
-    }, { threshold: 0.35 });
-    io.observe(node);
-  }
 
   /* ---------- tooltip for tables and dots ---------- */
   var tip = document.getElementById('tip');
@@ -86,15 +79,6 @@
       var c = tr.children[i]; if (c && tr.children.length > 1) c.classList.toggle('hl-col', on);
     });
   }
-
-  /* ---------- scroll reveal ---------- */
-  var reveals = document.querySelectorAll('.reveal');
-  if ('IntersectionObserver' in window && !reduce) {
-    var ro = new IntersectionObserver(function (es) {
-      es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('in'); ro.unobserve(e.target); } });
-    }, { rootMargin: '0px 0px -8% 0px' });
-    reveals.forEach(function (r) { ro.observe(r); });
-  } else reveals.forEach(function (r) { r.classList.add('in'); });
 
   /* ---------- horizontal bar list, shared by several widgets ---------- */
   function barList(parent, rows, opt) {
@@ -210,8 +194,8 @@
       raf = requestAnimationFrame(step);
     }
     btn.addEventListener('click', function () { btn.textContent = 'Replay'; play(); });
-    frame(0);
-    onVisible(svg, function () { btn.textContent = 'Replay'; play(); });
+    /* starts on the finished picture, and moves only when the reader presses Play */
+    frame(1);
   };
 
   /* ---------- 2. Table 1 as bars ---------- */
@@ -250,8 +234,6 @@
       });
       return c;
     });
-    if (!reduce) chips.forEach(function (c, i) { c.style.transitionDelay = (i * 70) + 'ms'; });
-    onVisible(grid, function () { grid.classList.add('lit'); });
     chips[0].click();
   };
 
@@ -265,8 +247,7 @@
       bs.set(w.sizes.map(function (s) { return { v: num(s[1]), t: N[s[1]] }; }));
       bc.set(w.checks.map(function (s) { return { v: num(s[1]), t: N[s[1]] }; }));
     }
-    bs.set(w.sizes.map(function () { return { v: 0, t: '' }; })); bc.set(w.checks.map(function () { return { v: 0, t: '' }; }));
-    onVisible(body, go);
+    go();
   };
 
   /* ---------- 5. before and after, Experiment 2 ---------- */
@@ -298,8 +279,7 @@
       bl.items.forEach(function (it) { it.row.classList.toggle('astra', !!after); it.row.classList.toggle('base', !after); });
     }
     seg(which, w.types.map(function (t) { return t[0]; }), function (i) { ti = i; draw(); });
-    var pickWhen = seg(when, ['before the edit', 'after the edit'], function (i) { after = i; draw(); }, 0);
-    onVisible(body, function () { setTimeout(function () { pickWhen(1); }, reduce ? 0 : 400); });
+    seg(when, ['before the edit', 'after the edit'], function (i) { after = i; draw(); }, 1);
   };
 
   /* ---------- 6. written networks ---------- */
@@ -316,10 +296,7 @@
     var axis = el('div', { 'class': 'dotrow dot-axis', 'aria-hidden': 'true' }, wrap);
     el('span', {}, axis); var at = el('span', { 'class': 'dot-track' }, axis); el('span', {}, axis);
     [0, 0.5, 1].forEach(function (t) { el('span', { 'class': 'dot-tick', style: 'left:' + (t * 100) + '%' }, at, String(t)); });
-    pts.forEach(function (p) { p[0].style.left = '0%'; });
-    onVisible(wrap, function () {
-      pts.forEach(function (p, i) { setTimeout(function () { p[0].style.left = (p[1] * 100) + '%'; }, reduce ? 0 : i * 90); });
-    });
+    pts.forEach(function (p) { p[0].style.left = (p[1] * 100) + '%'; });
   };
 
   /* ---------- 7. replication ---------- */
@@ -357,8 +334,7 @@
   builders.depth = function (body, w) {
     var max = Math.max.apply(null, w.bars.map(function (b) { return num(b[1]); }));
     var bl = barList(body, w.bars.map(function (b) { return { label: b[0] }; }), { max: max * 1.08 });
-    bl.set(w.bars.map(function () { return { v: 0, t: '' }; }));
-    onVisible(body, function () { bl.set(w.bars.map(function (b) { return { v: num(b[1]), t: N[b[1]] }; })); });
+    bl.set(w.bars.map(function (b) { return { v: num(b[1]), t: N[b[1]] }; }));
   };
 
   document.querySelectorAll('.tbl-scroll').forEach(function (t) {
