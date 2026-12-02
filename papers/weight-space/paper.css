@@ -149,11 +149,6 @@ a.frame:focus-visible { outline: 2px solid var(--link-hover); outline-offset: 2p
 .step-trail li { padding: 3px 0 3px 6px; border-radius: 4px; color: var(--text); }
 .step-trail li.on { background: #eef3fa; color: var(--text); font-weight: 600; }
 
-/* My thoughts */
-.thoughts { margin-top: 56px; }
-.placeholder { border: 2px dashed #b8bcc2; border-radius: 10px; padding: 16px 20px; background: #fafafa; color: var(--muted); }
-.placeholder p { margin: 0; }
-
 .refs ol { font-size: 15px; line-height: 1.5; padding-left: 26px; }
 .refs li { margin-bottom: 6px; word-break: break-word; }
 .refs li:target { background: #fff6d6; }
@@ -300,7 +295,6 @@ a.frame:focus-visible { outline: 2px solid var(--link-hover); outline-offset: 2p
 .step-trail li.on { box-shadow: inset 3px 0 0 var(--link); }
 .bar-whisk { background: #fff; box-shadow: 0 0 0 1px #1a1a1a; }
 .bar-whisk::before, .bar-whisk::after { background: #fff; box-shadow: 0 0 0 1px #1a1a1a; }
-.thoughts { margin-top: 48px; border-top: 1px solid var(--rule); padding-top: 4px; }
 .bar-whisk { background: #9aa4b1; box-shadow: none; height: 2px; }
 .bar-whisk::before, .bar-whisk::after { background: #9aa4b1; box-shadow: none; top: -4px; height: 10px; }
 .step-trail li { padding-right: 0; }
