@@ -136,18 +136,19 @@
     var W0 = 640, H0 = 250;
     var svg = sv('svg', { viewBox: '0 0 ' + W0 + ' ' + H0, 'class': 'anim-svg', role: 'img',
       'aria-label': 'Schematic: NK and CD8 T hidden states, their difference d, the direction u, written as a rank-one edit into a weight matrix, after which NK recall falls from ' + N.BaseNK + ' to ' + N.DeepNK + '.' }, body);
+    function stepHead(g, x, n, t) { var tx = sv('text', { x: x, y: 22, 'class': 'a-h' }, g); sv('tspan', { 'class': 'a-n' }, tx, n); sv('tspan', { dx: 8 }, tx, t); }
     var g1 = sv('g', { 'class': 'stage s1' }, svg), g2 = sv('g', { 'class': 'stage s2' }, svg), g3 = sv('g', { 'class': 'stage s3' }, svg);
     // stage 1: two clouds of hidden states (illustrative), seeded so the picture is stable
     var seed = 7; function rnd() { seed = (seed * 16807) % 2147483647; return seed / 2147483647; }
     function gauss() { return (rnd() + rnd() + rnd() - 1.5) / 1.5; }
-    sv('text', { x: 20, y: 22, 'class': 'a-h' }, g1, '1  read hidden states on practice cells');
+    stepHead(g1, 20, '1', 'Read hidden states on practice cells');
     var nk = { x: 70, y: 150 }, cd = { x: 175, y: 105 };
     var pts = [];
     for (var i = 0; i < 26; i++) {
       pts.push(sv('circle', { cx: nk.x + gauss() * 34, cy: nk.y + gauss() * 30, r: 4, 'class': 'pt nk' }, g1));
       pts.push(sv('circle', { cx: cd.x + gauss() * 34, cy: cd.y + gauss() * 30, r: 4, 'class': 'pt cd8' }, g1));
     }
-    sv('text', { x: nk.x - 20, y: 205, 'class': 'a-lab nk' }, g1, 'NK');
+    sv('text', { x: nk.x - 14, y: 192, 'class': 'a-lab nk' }, g1, 'NK');
     sv('text', { x: cd.x - 18, y: 60, 'class': 'a-lab cd8' }, g1, 'CD8 T');
     var dline = sv('line', { x1: nk.x, y1: nk.y, x2: cd.x, y2: cd.y, 'class': 'vec d', 'marker-end': 'url(#arr)' }, g1);
     sv('text', { x: 128, y: 148, 'class': 'a-vec' }, g1, 'd');
@@ -156,29 +157,30 @@
     var uline = sv('line', { x1: 40, y1: 230, x2: 200, y2: 230, 'class': 'vec u', 'marker-end': 'url(#arr)' }, g1);
     sv('text', { x: 206, y: 234, 'class': 'a-vec' }, g1, 'u');
     // stage 2: rank-one write into a matrix
-    sv('text', { x: 250, y: 22, 'class': 'a-h' }, g2, '2  write u × d into layer 16');
+    stepHead(g2, 250, '2', 'Write u × d into layer 16');
     var gx = 270, gy = 50, n = 10, c = 15, cells = [];
     for (var r = 0; r < n; r++) for (var q = 0; q < n; q++) {
       cells.push(sv('rect', { x: gx + q * c, y: gy + r * c, width: c - 2, height: c - 2, rx: 2, 'class': 'cell', 'data-r': r, 'data-q': q }, g2));
     }
     var uw = [0.9, 0.2, 0.6, 0.1, 0.8, 0.3, 0.7, 0.15, 0.5, 0.35], dw = [0.4, 0.9, 0.1, 0.7, 0.3, 0.85, 0.2, 0.6, 0.95, 0.25];
-    sv('text', { x: gx, y: gy + n * c + 20, 'class': 'a-sm' }, g2, 'weights (illustrative), rank one');
+    sv('text', { x: gx, y: gy + n * c + 20, 'class': 'a-sm' }, g2, 'weights, rank one');
     // stage 3: what happens to NK recall
-    sv('text', { x: 450, y: 22, 'class': 'a-h' }, g3, '3  score the frozen edit');
-    sv('text', { x: 450, y: 70, 'class': 'a-sm' }, g3, 'NK recall, 500 test NK cells');
-    sv('rect', { x: 450, y: 82, width: 170, height: 18, rx: 3, 'class': 'trk' }, g3);
-    var rb = sv('rect', { x: 450, y: 82, width: 170 * num('BaseNK'), height: 18, rx: 3, 'class': 'rb' }, g3);
-    var rt = sv('text', { x: 450, y: 122, 'class': 'a-big' }, g3, N.BaseNK);
-    var rs = sv('text', { x: 450, y: 145, 'class': 'a-sm' }, g3, 'unedited');
-    sv('text', { x: 450, y: 185, 'class': 'a-sm' }, g3, 'parameters changed: ' + N.DeepShare);
-    sv('text', { x: 450, y: 205, 'class': 'a-sm' }, g3, 'other-type F1 change: ' + N.DeepOth);
+    stepHead(g3, 450, '3', 'Score the frozen edit');
+    sv('text', { x: 450, y: 54, 'class': 'a-sm' }, g3, 'NK recall, 500 test NK cells');
+    sv('rect', { x: 450, y: 64, width: 170, height: 18, rx: 3, 'class': 'trk' }, g3);
+    var rb = sv('rect', { x: 450, y: 64, width: 170 * num('BaseNK'), height: 18, rx: 3, 'class': 'rb' }, g3);
+    var rt = sv('text', { x: 450, y: 104, 'class': 'a-big' }, g3, N.BaseNK);
+    var rs = sv('text', { x: 450, y: 127, 'class': 'a-sm' }, g3, 'unedited');
+    sv('text', { x: 450, y: 162, 'class': 'a-sm' }, g3, 'parameters changed: ' + N.DeepShare);
+    sv('text', { x: 450, y: 182, 'class': 'a-sm' }, g3, 'other-type F1 change: ' + N.DeepOth);
 
     // narrow screens: stack the three stages so the labels stay readable
     function layout() {
       var narrow = body.clientWidth < 520;
-      svg.setAttribute('viewBox', narrow ? '0 0 240 700' : '0 0 ' + W0 + ' ' + H0);
+      svg.setAttribute('viewBox', narrow ? '10 0 260 690' : '20 0 620 ' + H0);
+      g1.setAttribute('transform', narrow ? 'translate(-10,0)' : '');
       g2.setAttribute('transform', narrow ? 'translate(-240,250)' : '');
-      g3.setAttribute('transform', narrow ? 'translate(-440,480)' : '');
+      g3.setAttribute('transform', narrow ? 'translate(-440,492)' : '');
     }
     layout(); window.addEventListener('resize', layout);
     var ctl = el('div', { 'class': 'anim-ctl' }, body);
@@ -197,7 +199,7 @@
       var v = num('BaseNK') + (num('DeepNK') - num('BaseNK')) * z;
       rb.setAttribute('width', 170 * v);
       rt.textContent = z >= 1 ? N.DeepNK : (z <= 0 ? N.BaseNK : rt.textContent);
-      rs.textContent = z >= 1 ? 'Astra’s layer-16 edit' : 'unedited';
+      rs.textContent = z >= 1 ? "Astra's layer-16 edit" : 'unedited';
       rb.classList.toggle('done', z >= 1);
     }
     function play() {
@@ -222,7 +224,7 @@
     var b2s = barList(body, rows), b2d = barList(body, rows, { delta: true, span: 0.05 });
     seg(segHost, arms, function (i) {
       var a = w.arms[arms[i]];
-      h1.textContent = a[0][0]; h2.textContent = a[1][0] + (a[1][2] === 'delta' ? ' (bars centered on 0)' : '');
+      h1.textContent = a[0][0]; h2.textContent = a[1][0] + '';
       b1.set(a[0][1].map(function (k) { return { v: num(k), t: txt(k) }; }));
       var isDelta = a[1][2] === 'delta', tgt = isDelta ? b2d : b2s;
       b2d.items[0].row.parentNode.style.display = isDelta ? '' : 'none';
@@ -237,14 +239,14 @@
     var count = el('p', { 'class': 'w-count' }, body);
     var meets = w.types.filter(function (t) { return t[1]; }).length;
     if (String(meets) !== N.RxLesioned) throw new Error('script widget: meets count differs from RxLesioned');
-    count.textContent = 'Meets the rule on ' + N.RxLesioned + ' of 8 types, and on ' + (meets - 1) + ' of the 7 types new to the edit’s form.';
+    count.textContent = 'Meets the rule on ' + N.RxLesioned + ' of 8 types, and on ' + (meets - 1) + ' of the 7 types new to the edit\'s form.';
     var chips = w.types.map(function (t, i) {
       var c = el('button', { type: 'button', 'class': 'chip ' + (t[1] ? 'yes' : 'no') + (i === 0 ? ' origin' : '') }, grid);
       el('span', { 'class': 'chip-name' }, c, t[0]);
       el('span', { 'class': 'chip-tag' }, c, t[1] ? 'meets rule' : 'does not');
       c.addEventListener('click', function () {
         chips.forEach(function (o) { o.classList.remove('on'); }); c.classList.add('on');
-        info.textContent = t[0] + ': ' + (t[1] ? 'meets the rule. ' : 'does not meet the rule. ') + fill(t[2]);
+        var d = t[2] ? fill(t[2]) : (t[1] ? 'meets the rule.' : 'does not meet the rule.'); info.textContent = t[0] + ': ' + d.charAt(0).toLowerCase() + d.slice(1);
       });
       return c;
     });
@@ -256,9 +258,9 @@
   /* ---------- 4. sizing the up edit ---------- */
   builders.shrink = function (body, w) {
     el('p', { 'class': 'w-sub' }, body, 'Share of NK calls on validation practice cells, by edit size');
-    var bs = barList(body, w.sizes.map(function (s) { return { label: s[0] }; }));
+    var bs = barList(body, w.sizes.map(function (s, i) { return { label: s[0], cls: i === w.sizes.length - 1 ? 'astra' : '' }; }));
     el('p', { 'class': 'w-sub' }, body, 'Share called NK, full direction, 192 practice cells');
-    var bc = barList(body, w.checks.map(function (s) { return { label: s[0] }; }));
+    var bc = barList(body, w.checks.map(function (s) { return { label: s[0], cls: /^unedited/.test(s[0]) ? 'base' : (/^push/.test(s[0]) ? 'astra' : '') }; }));
     function go() {
       bs.set(w.sizes.map(function (s) { return { v: num(s[1]), t: N[s[1]] }; }));
       bc.set(w.checks.map(function (s) { return { v: num(s[1]), t: N[s[1]] }; }));
@@ -270,7 +272,8 @@
   /* ---------- 5. before and after, Experiment 2 ---------- */
   builders.newlabel = function (body, w) {
     var segHost = el('div', { 'class': 'seg-row' }, body);
-    var which = el('div', {}, segHost), when = el('div', {}, segHost);
+    var which = el('div', { 'class': 'seg-group' }, segHost), when = el('div', { 'class': 'seg-group' }, segHost);
+    el('span', { 'class': 'seg-lab' }, which, 'Held-out type'); el('span', { 'class': 'seg-lab' }, when, 'Show');
     var head = el('p', { 'class': 'w-sub' }, body);
     var rows = [{ label: 'recall on the unseen type' }, { label: 'accuracy on the seen types' }];
     var bl = barList(body, rows);
@@ -288,10 +291,11 @@
         bl.set([{ v: num(p + 'Rec'), t: N[p + 'Rec'], lo: num(p + 'RecLo'), hi: num(p + 'RecHi'), showWhisk: true },
                 { v: num(p + 'Seen'), t: N[p + 'Seen'] }]);
         legend.innerHTML = 'Median of 3 sessions, range ' + N[p + 'RecLo'] + ' to ' + N[p + 'RecHi'] +
-          '. <span class="lg const"></span> label offset ' + N[p + 'Const'] + ' <span class="lg mk"></span> marker list ' + N[p + 'Mark'] + '.';
+          '. <span class="nw"><span class="lg const"></span> label offset ' + N[p + 'Const'] + '</span> <span class="nw"><span class="lg mk"></span> marker list ' + N[p + 'Mark'] + '.</span>';
       }
       mConst.style.left = (num(p + 'Const') * 100) + '%'; mMark.style.left = (num(p + 'Mark') * 100) + '%';
       marks.style.opacity = after ? 1 : 0;
+      bl.items.forEach(function (it) { it.row.classList.toggle('astra', !!after); it.row.classList.toggle('base', !after); });
     }
     seg(which, w.types.map(function (t) { return t[0]; }), function (i) { ti = i; draw(); });
     var pickWhen = seg(when, ['before the edit', 'after the edit'], function (i) { after = i; draw(); }, 0);
@@ -300,30 +304,21 @@
 
   /* ---------- 6. written networks ---------- */
   builders.written = function (body, w) {
-    var W0 = 600, H0 = 120, x0 = 20, x1 = 580;
-    var svg = sv('svg', { viewBox: '0 0 ' + W0 + ' ' + H0, 'class': 'dots-svg', role: 'img', 'aria-label': 'Macro F1 of the written networks and the comparisons' }, body);
-    sv('line', { x1: x0, x2: x1, y1: 60, y2: 60, 'class': 'axis' }, svg);
-    [0, 0.25, 0.5, 0.75, 1].forEach(function (t) {
-      var x = x0 + (x1 - x0) * t;
-      sv('line', { x1: x, x2: x, y1: 56, y2: 64, 'class': 'axis' }, svg);
-      sv('text', { x: x, y: 84, 'class': 'tick', 'text-anchor': 'middle' }, svg, String(t));
+    var wrap = el('div', { 'class': 'dotrows' }, body), pts = [];
+    w.dots.forEach(function (d) {
+      var row = el('div', { 'class': 'dotrow ' + d[2] + (d[1] === 'OffF' ? ' off' : d[1] === 'ScType' ? ' mk' : '') }, wrap);
+      el('span', { 'class': 'bar-label' }, row, d[0]);
+      var track = el('span', { 'class': 'dot-track' }, row);
+      var pt = el('span', { 'class': 'dot-pt' }, track);
+      el('span', { 'class': 'bar-val' }, row, N[d[1]]);
+      pts.push([pt, num(d[1])]);
     });
-    sv('text', { x: (x0 + x1) / 2, y: 110, 'class': 'tick', 'text-anchor': 'middle' }, svg, 'macro F1');
-    var dots = w.dots.map(function (d, i) {
-      var g = sv('g', { 'class': 'dot ' + d[2], tabindex: 0 }, svg);
-      var y = d[2] === 'astra' ? 34 : (d[2] === 'ctl' ? 60 : (i % 2 ? 44 : 34));
-      if (d[2] === 'ref') y = [34, 44, 34, 44][i - 1] || 34;
-      var c = sv('circle', { cx: x0, cy: 60, r: d[2] === 'astra' ? 8 : 6 }, g);
-      g.__x = x0 + (x1 - x0) * num(d[1]); g.__y = d[2] === 'ctl' ? 60 : y - 10;
-      bindTip(g, function () { return '<span class="tip-k">' + esc(d[0]) + '</span><span class="tip-v">' + esc(N[d[1]]) + '</span>'; });
-      return { g: g, c: c };
-    });
-    var list = el('ul', { 'class': 'dot-list' }, body);
-    w.dots.forEach(function (d) { var li = el('li', { 'class': d[2] }, list); el('span', { 'class': 'sw' }, li); el('span', {}, li, d[0] + ': '); el('b', {}, li, N[d[1]]); });
-    onVisible(svg, function () {
-      dots.forEach(function (d, i) {
-        setTimeout(function () { d.c.setAttribute('cx', d.g.__x); d.c.setAttribute('cy', d.g.__y); }, reduce ? 0 : i * 110);
-      });
+    var axis = el('div', { 'class': 'dotrow dot-axis', 'aria-hidden': 'true' }, wrap);
+    el('span', {}, axis); var at = el('span', { 'class': 'dot-track' }, axis); el('span', {}, axis);
+    [0, 0.5, 1].forEach(function (t) { el('span', { 'class': 'dot-tick', style: 'left:' + (t * 100) + '%' }, at, String(t)); });
+    pts.forEach(function (p) { p[0].style.left = '0%'; });
+    onVisible(wrap, function () {
+      pts.forEach(function (p, i) { setTimeout(function () { p[0].style.left = (p[1] * 100) + '%'; }, reduce ? 0 : i * 90); });
     });
   };
 
@@ -340,9 +335,7 @@
   builders.layer23 = function (body, w) {
     var stage = el('div', { 'class': 'step-stage' }, body);
     var lab = el('p', { 'class': 'step-lab' }, stage), verdict = el('p', { 'class': 'step-verdict' }, stage);
-    var bl = barList(stage, [{ label: 'NK recall, 25 practice NK cells' }]);
-    var ctl = el('div', { 'class': 'step-ctl' }, body);
-    var prev = el('button', { type: 'button' }, ctl, '← Back'), pos = el('span', { 'class': 'step-pos' }, ctl), next = el('button', { type: 'button' }, ctl, 'Next →');
+    var bl = barList(stage, [{ label: 'NK recall, 25 practice NK cells', cls: 'astra' }]);
     var trail = el('ol', { 'class': 'step-trail' }, body), lis = [];
     w.steps.forEach(function (s, i) {
       var li = el('li', {}, trail); var b = el('button', { type: 'button' }, li);
@@ -355,12 +348,8 @@
       var s = w.steps[cur];
       lab.textContent = s[0]; verdict.textContent = s[2];
       bl.set([{ v: num(s[1]), t: N[s[1]] }]);
-      pos.textContent = (cur + 1) + ' of ' + w.steps.length;
       lis.forEach(function (l, j) { l.classList.toggle('on', j === cur); l.classList.toggle('past', j < cur); });
-      prev.disabled = cur === 0; next.disabled = cur === w.steps.length - 1;
     }
-    prev.addEventListener('click', function () { show(cur - 1); });
-    next.addEventListener('click', function () { show(cur + 1); });
     show(0);
   };
 
@@ -371,6 +360,11 @@
     bl.set(w.bars.map(function () { return { v: 0, t: '' }; }));
     onVisible(body, function () { bl.set(w.bars.map(function (b) { return { v: num(b[1]), t: N[b[1]] }; })); });
   };
+
+  document.querySelectorAll('.tbl-scroll').forEach(function (t) {
+    function upd() { t.classList.toggle('scrolls', t.scrollWidth > t.clientWidth + 1); t.classList.toggle('at-end', t.scrollLeft + t.clientWidth >= t.scrollWidth - 2); }
+    upd(); window.addEventListener('resize', upd); t.addEventListener('scroll', upd, { passive: true });
+  });
 
   document.querySelectorAll('[data-widget]').forEach(function (node) {
     var id = node.dataset.widget, body = node.querySelector('.w-body');
