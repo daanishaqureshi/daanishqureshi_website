@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Verify every internal href/src in the site's HTML files resolves to a
 real file or in-page anchor. External URLs are reported but not failed on."""
+import os
 import re
 import sys
 from pathlib import Path
@@ -8,7 +9,8 @@ from urllib.request import urlopen, Request
 from urllib.error import URLError, HTTPError
 
 ROOT = Path(__file__).resolve().parent.parent
-PAGES = ["index.html", "research.html", "cv.html", "industry.html", "journey.html", "leadership.html"]
+PAGES = ["index.html", "research.html", "cv.html", "industry.html", "journey.html", "leadership.html",
+         "papers/weight-space/index.html"]
 REF_RE = re.compile(r'(?:href|src)="([^"]+)"')
 ID_RE = re.compile(r'id="([^"]+)"')
 
@@ -53,6 +55,12 @@ def main():
         text = COMMENT_RE.sub("", path.read_text())
         ids_in_page = set(ID_RE.findall(text))
         for ref in REF_RE.findall(text):
+            if ref.startswith("https://daanishqureshi.com/"):
+                # the site's own absolute URLs (canonical, share card) resolve against this checkout
+                ref = os.path.relpath(ROOT / ref[len("https://daanishqureshi.com/"):], path.parent)
+            if ref == "https://github.com/daanishaqureshi/weight-space-biology":
+                warnings.append(f"{page}: repo is private until he makes it public, 404 for readers: {ref}")
+                continue
             if ref.startswith(("mailto:", "http://", "https://")):
                 if ref.startswith("https://lh3.googleusercontent.com"):
                     warnings.append(f"{page}: external Stitch image (pre-launch follow-up): {ref}")
@@ -72,7 +80,9 @@ def main():
                 # before checking the file exists on disk.
                 file_part = file_part.split("?", 1)[0]
             if file_part:
-                target = (ROOT / file_part) if not file_part.startswith("assets/") else (ROOT / file_part)
+                target = (path.parent / file_part).resolve()
+                if target.is_dir():
+                    target = target / "index.html"
                 if not target.exists():
                     broken.append(f"{page}: missing local file: {ref}")
                     continue

@@ -12,6 +12,7 @@
 .paper-head .affil { margin: 0 0 10px; color: var(--muted); }
 .paper-links { display: flex; gap: 10px; flex-wrap: wrap; }
 .paper-links a { border: 1px solid var(--rule); border-radius: 6px; padding: 2px 12px; font-size: 16px; }
+.paper-links .soon { border: 1px dashed var(--rule); border-radius: 6px; padding: 2px 12px; font-size: 16px; color: var(--muted, #6b7280); }
 
 .toc { margin: 8px 0 28px; border: 1px solid var(--frame); border-radius: var(--frame-r); padding: 8px 16px; font-size: 16px; }
 .toc summary { cursor: pointer; color: var(--muted); }
