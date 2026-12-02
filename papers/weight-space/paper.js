@@ -44,6 +44,22 @@
     return pick;
   }
 
+  /* ---------- the graphical abstract's one reveal ----------
+     When it first comes into view, each measure slides once from before the edit to after.
+     It never replays. Reduced motion, or no IntersectionObserver, shows the finished figure. */
+  (function () {
+    var ga = document.querySelector('figure.ga');
+    if (!ga || reduce || !('IntersectionObserver' in window)) return;
+    ga.classList.add('ga-pre');
+    var io = new IntersectionObserver(function (es) {
+      if (!es[0].isIntersecting) return;
+      io.disconnect();
+      ga.getBoundingClientRect();   /* commit the "before" positions, then ease to "after" */
+      requestAnimationFrame(function () { ga.classList.add('ga-go'); ga.classList.remove('ga-pre'); });
+    }, { threshold: 0.4 });
+    io.observe(ga);
+  })();
+
   /* ---------- tooltip for tables and dots ---------- */
   var tip = document.getElementById('tip');
   function showTip(target, html) {

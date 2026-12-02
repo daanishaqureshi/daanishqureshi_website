@@ -9,6 +9,7 @@
 <meta property="og:type" content="website">
 <link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/css/academic.css">
+<script>document.documentElement.classList.add('has-motion');</script>
 <link rel="icon" href="favicon.svg?v=3" type="image/svg+xml">
 <link rel="icon" href="assets/img/favicon-32.png?v=3" type="image/png" sizes="32x32">
 <link rel="apple-touch-icon" href="apple-touch-icon.png?v=3">
@@ -34,6 +35,9 @@
     <p class="lede">Machine learning for biology and medicine, from physics-informed models of drug release to AI agents for biological discovery. The full publication list is on the <a href="index.html#publications">home page</a>, and my work in industry is on the <a href="industry.html">Industry</a> page.</p>
   </div>
 
+  <!-- Cells resolve into cell-type clusters: opens the single-cell work at Yale. -->
+  <div class="motion" data-piece="cells" aria-hidden="true"><canvas></canvas></div>
+
   <h2 id="current">Current research at Yale</h2>
 
   <section class="project">
@@ -49,6 +53,9 @@
     <p class="cite"><strong>D. A. Qureshi</strong>, A. Patel, S. A. Rizvi, D. van Dijk. Initial Controlled Studies of Weight Space Programming in Biological Foundation Models. Preprint (2026).</p>
     <p class="more"><a href="papers/weight-space/">read the paper</a></p>
   </section>
+
+  <!-- The heat (diffusion) equation relaxing: Fick's law, which the drug release PINN below builds in. -->
+  <div class="motion" data-piece="heat" aria-hidden="true"><canvas></canvas></div>
 
   <h2 id="brown">Research at Brown</h2>
 
@@ -106,6 +113,9 @@
     <p class="more"><a href="https://arxiv.org/abs/2511.17658" target="_blank" rel="noopener">arXiv</a></p>
   </section>
 
+  <!-- A pendulum's phase portrait traced out: opens the mechanics work (NASA, MIT). -->
+  <div class="motion" data-piece="flow" aria-hidden="true"><canvas></canvas></div>
+
   <h2 id="earlier">Earlier work</h2>
 
   <section class="project" id="population-health">
@@ -145,6 +155,7 @@
   <div class="wrap">Last updated December 2026</div>
 </footer>
 
+<script src="assets/js/motion.js" defer onerror="document.documentElement.classList.remove('has-motion')"></script>
 <script src="assets/js/analytics.js" defer></script>
 </body>
 </html>

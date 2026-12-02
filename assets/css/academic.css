@@ -1,5 +1,6 @@
-/* One stylesheet for the academic site. Light, one column. Nothing on these pages
-   moves on its own: links change colour on hover and that is all (his 2026-12-02 ask). */
+/* One stylesheet for the academic site. Light, one column.
+   Motion (his 2026-12-02 rules): each themed band in assets/js/motion.js plays once,
+   driven by the reader's scroll or once at load, and rests. Nothing loops. */
 
 :root {
   --text: #1a1a1a;
@@ -118,6 +119,14 @@ ul.plain li { margin-bottom: 4px; }
 .pub-venue em { font-style: italic; }
 .pub-links a + a::before { content: "·"; color: var(--muted); padding: 0 6px; }
 
+/* Motion bands. The height is reserved here before any script runs, so nothing
+   shifts. Without the script (has-motion is removed on error) the band takes no space. */
+
+.motion { display: none; }
+.has-motion .motion { display: block; position: relative; height: 76px; margin: 36px 0 -8px; }
+.has-motion .motion--hero { height: 120px; margin: 28px 0 -12px; }
+.motion canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+
 /* Footer */
 
 .site-footer {
@@ -182,4 +191,6 @@ figcaption { margin-top: 6px; font-size: 15px; line-height: 1.45; color: var(--m
   .side figure { max-width: 240px; }
   .cv > li { flex-direction: column; gap: 0; }
   .cv time { flex-basis: auto; font-size: 15px; }
+  .has-motion .motion { height: 64px; margin: 28px 0 -8px; }
+  .has-motion .motion--hero { height: 96px; margin: 20px 0 -8px; }
 }

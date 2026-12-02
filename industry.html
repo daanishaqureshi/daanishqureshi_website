@@ -9,6 +9,7 @@
 <meta property="og:type" content="website">
 <link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/css/academic.css">
+<script>document.documentElement.classList.add('has-motion');</script>
 <link rel="icon" href="favicon.svg?v=3" type="image/svg+xml">
 <link rel="icon" href="assets/img/favicon-32.png?v=3" type="image/png" sizes="32x32">
 <link rel="apple-touch-icon" href="apple-touch-icon.png?v=3">
@@ -33,6 +34,9 @@
     <h1>Industry</h1>
     <p class="lede">Alongside my PhD at Yale, where I work on <a href="research.html">AI agents and foundation models for biology</a>, I build AI products in healthcare, invest in early-stage AI startups, and bring builders and clinicians together in New York.</p>
   </div>
+
+  <!-- A network growing by preferential attachment: opens the industry page (ION, the communities below). -->
+  <div class="motion" data-piece="network" aria-hidden="true"><canvas></canvas></div>
 
   <h2 id="impiricus">Impiricus</h2>
   <section class="project">
@@ -112,6 +116,7 @@
   <div class="wrap">Last updated December 2026</div>
 </footer>
 
+<script src="assets/js/motion.js" defer onerror="document.documentElement.classList.remove('has-motion')"></script>
 <script src="assets/js/analytics.js" defer></script>
 </body>
 </html>

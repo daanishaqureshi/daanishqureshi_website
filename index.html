@@ -10,6 +10,7 @@
 <meta property="og:type" content="website">
 <link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/css/academic.css">
+<script>document.documentElement.classList.add('has-motion');</script>
 <link rel="icon" href="favicon.svg?v=3" type="image/svg+xml">
 <link rel="icon" href="assets/img/favicon-32.png?v=3" type="image/png" sizes="32x32">
 <link rel="apple-touch-icon" href="apple-touch-icon.png?v=3">
@@ -46,6 +47,9 @@
 
   <p>I am a PhD student in Computational Biology and Biomedical Informatics at Yale, working under <a href="https://www.vandijklab.org/" target="_blank" rel="noopener">David van Dijk</a>. I develop methods for AI agents and biological foundation models: knowledge stores that agents can retrieve from accurately and efficiently, rigorous evaluation of the hypotheses and analyses agents generate, and the training and interpretability of foundation models. I work with single-cell data, using models such as Cell2Sentence-Scale (C2S-Scale) from David's group, and I have also been working with <a href="https://medicine.yale.edu/profile/a-higginschen/" target="_blank" rel="noopener">Albert Higgins-Chen</a>'s lab on DNA methylation data. Before Yale I studied applied mathematics, biology and engineering at Brown, then co-founded LitGrab, which was acquired by Impiricus, where I am VP of AI Engineering. I am also an angel investor in various early-stage AI startups. I want these methods to reach drug discovery and clinical development.</p>
 
+  <!-- Signature piece: data gathers into a strand, then a double helix, as the reader scrolls through the intro. -->
+  <div class="motion motion--hero" data-piece="genome" aria-hidden="true"><canvas></canvas></div>
+
   <h2>Research interests</h2>
   <ul class="plain">
     <li>AI agents for biological discovery</li>
@@ -66,16 +70,6 @@
   </ul>
 
   <h2 id="publications">Publications</h2>
-
-  <h3>Preprints</h3>
-  <ul class="pubs">
-    <li>
-      <span class="pub-title">Predicting Healthcare Provider Engagement in SMS Campaigns</span>
-      <span class="pub-authors"><strong>D. A. Qureshi</strong>, R. Chaudhary, K. S. Tan, O. Maoz, S. Burian, M. Gelber, P. H. Kang, A. G. Labouseur</span>
-      <span class="pub-venue">arXiv:2511.17658, 2025</span>
-      <span class="pub-links"><a href="https://arxiv.org/abs/2511.17658" target="_blank" rel="noopener">arXiv</a></span>
-    </li>
-  </ul>
 
   <h3>Journal articles</h3>
   <ul class="pubs">
@@ -113,12 +107,23 @@
     </li>
   </ul>
 
+  <h3>Preprints</h3>
+  <ul class="pubs">
+    <li>
+      <span class="pub-title">Predicting Healthcare Provider Engagement in SMS Campaigns</span>
+      <span class="pub-authors"><strong>D. A. Qureshi</strong>, R. Chaudhary, K. S. Tan, O. Maoz, S. Burian, M. Gelber, P. H. Kang, A. G. Labouseur</span>
+      <span class="pub-venue">arXiv:2511.17658, 2025</span>
+      <span class="pub-links"><a href="https://arxiv.org/abs/2511.17658" target="_blank" rel="noopener">arXiv</a></span>
+    </li>
+  </ul>
+
 </main>
 
 <footer class="site-footer">
   <div class="wrap">Last updated December 2026</div>
 </footer>
 
+<script src="assets/js/motion.js" defer onerror="document.documentElement.classList.remove('has-motion')"></script>
 <script src="assets/js/analytics.js" defer></script>
 </body>
 </html>

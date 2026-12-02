@@ -9,6 +9,7 @@
 <meta property="og:type" content="website">
 <link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/css/academic.css">
+<script>document.documentElement.classList.add('has-motion');</script>
 <link rel="icon" href="favicon.svg?v=3" type="image/svg+xml">
 <link rel="icon" href="assets/img/favicon-32.png?v=3" type="image/png" sizes="32x32">
 <link rel="apple-touch-icon" href="apple-touch-icon.png?v=3">
@@ -40,6 +41,9 @@
     </ul>
   </div>
 
+  <!-- A timeline from 2018 to 2026, one stop per year: opens the CV. -->
+  <div class="motion" data-piece="timeline" aria-hidden="true"><canvas></canvas></div>
+
   <h2 id="education">Education</h2>
   <ul class="cv">
     <li><time>2026 to present</time><div class="what"><strong>PhD student</strong>, Computational Biology and Biomedical Informatics, Yale University<span>Working under David van Dijk on AI agents and foundation models for biology.</span></div></li>
@@ -69,13 +73,24 @@
   </ul>
 
   <h2 id="publications">Publications</h2>
+
+  <h3>Journal articles</h3>
   <ul class="cv">
     <li><time>2026</time><div class="what"><strong>D. A. Qureshi</strong>, K. Shukla, V. Srivastava. Drug release modeling using Physics-Informed Neural Networks. <em>Journal of Drug Delivery Science and Technology</em> 125, 108654. <a href="https://doi.org/10.1016/j.jddst.2026.108654" target="_blank" rel="noopener">paper</a></div></li>
     <li><time>2026</time><div class="what"><strong>D. Aleem Qureshi</strong>, V. Bellala, S. Niu, V. Srivastava. A Machine Learning Method to Measure the Embedded Crack Length and Position in High-Density Polyethylene Using Ultrasound Time Signal. <em>ASME J. Nondestructive Evaluation</em> 9(1), 011004. <a href="https://doi.org/10.1115/1.4070539" target="_blank" rel="noopener">paper</a></div></li>
-    <li><time>2025</time><div class="what"><strong>D. A. Qureshi</strong>, R. Chaudhary, K. S. Tan, O. Maoz, S. Burian, M. Gelber, P. H. Kang, A. G. Labouseur. Predicting Healthcare Provider Engagement in SMS Campaigns. arXiv:2511.17658. <a href="https://arxiv.org/abs/2511.17658" target="_blank" rel="noopener">arXiv</a></div></li>
     <li><time>2022</time><div class="what"><strong>D. A. Qureshi</strong>, S. Goffredo, Y. Kim, Y. Han, M. Guo, S. Ryu, Z. Qin. Why mussel byssal plaques are tiny yet strong in attachment. <em>Matter</em> 5(2), 710&ndash;724. <a href="https://doi.org/10.1016/j.matt.2021.12.001" target="_blank" rel="noopener">paper</a></div></li>
   </ul>
-  <p>Abstracts and posters (AMIA 2026, ASOPRS 2026) are on the <a href="index.html#publications">home page</a>.</p>
+
+  <h3>Abstracts and posters</h3>
+  <ul class="cv">
+    <li><time>2026</time><div class="what">M. S. Pancholy, <strong>D. A. Qureshi</strong>, I. N. Sarkar. Comparison of Social and Lifestyle Determinants of Mental Health Across Racial Cohorts: An Explainable Machine Learning Analysis. AMIA 2026 Annual Symposium, podium abstract, Dallas.</div></li>
+    <li><time>2026</time><div class="what">K. Pamurthy, <strong>D. Qureshi</strong>, D. Suresh, M. Soucy, I. Maumenee, L. Dagi Glass. Phenome-Wide Analysis of Blepharospasm in the All of Us Research Program. ASOPRS 57th Annual Fall Scientific Symposium, poster, New Orleans.</div></li>
+  </ul>
+
+  <h3>Preprints</h3>
+  <ul class="cv">
+    <li><time>2025</time><div class="what"><strong>D. A. Qureshi</strong>, R. Chaudhary, K. S. Tan, O. Maoz, S. Burian, M. Gelber, P. H. Kang, A. G. Labouseur. Predicting Healthcare Provider Engagement in SMS Campaigns. arXiv:2511.17658. <a href="https://arxiv.org/abs/2511.17658" target="_blank" rel="noopener">arXiv</a></div></li>
+  </ul>
 
   <h2 id="talks">Talks and events</h2>
   <ul class="cv">
@@ -99,6 +114,7 @@
   <div class="wrap">Last updated December 2026</div>
 </footer>
 
+<script src="assets/js/motion.js" defer onerror="document.documentElement.classList.remove('has-motion')"></script>
 <script src="assets/js/analytics.js" defer></script>
 </body>
 </html>
