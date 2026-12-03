@@ -10,7 +10,8 @@ from urllib.error import URLError, HTTPError
 
 ROOT = Path(__file__).resolve().parent.parent
 PAGES = ["index.html", "research.html", "cv.html", "industry.html", "journey.html", "leadership.html",
-         "papers/weight-space/index.html"]
+         "papers/weight-space/index.html",
+         "blog/index.html", "blog/weight-space-programming/index.html"]
 REF_RE = re.compile(r'(?:href|src)="([^"]+)"')
 ID_RE = re.compile(r'id="([^"]+)"')
 
