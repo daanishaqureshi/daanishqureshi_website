@@ -5,11 +5,15 @@
    finished picture. Scrolling back never replays it. The one exception is the Home
    genome piece, which loops after its first assembly on his word (1:56 PM 2026-12-02).
 
-   How p moves, decided per piece when the page loads:
-   - below the fold: p follows the reader's scroll, from where the piece first sits
-     on screen to when it reaches 30% from the top. No scroll, no motion.
-   - already near the top of the screen at load: p runs once, over a few seconds,
-     with slow easing.
+   How p moves:
+   - the Home genome piece (timed: true) is on time only, never on scroll, on his word
+     (1:05 AM 2026-12-03). Its first assembly runs over a fixed few seconds, starting the
+     first time the band is on screen, wherever the page is scrolled, then it loops.
+     It pauses while off screen. Scrolling never moves it.
+   - every other piece is decided when the page loads. Below the fold: p follows the
+     reader's scroll, from where the piece first sits on screen to when it reaches 30%
+     from the top. No scroll, no motion. Already near the top of the screen at load:
+     p runs once, over a few seconds, with slow easing.
    Once a piece reaches p = 1 its listeners are removed. At rest nothing runs.
    prefers-reduced-motion draws every piece at p = 1 and attaches nothing.
 
@@ -41,6 +45,7 @@
      and the whole thing turns a little as it settles into a double helix. */
   PIECES.genome = {
     duration: 3.2,
+    timed: true,   /* on time, never on scroll (his word, 1:05 AM 2026-12-03) */
     /* The one exception to play-once, on his word (1:56 PM 2026-12-02): after the first
        assembly it loops. Each cycle: hold the helix, ease back to the point cloud, hold,
        reassemble. 4 + 3.5 + 1.5 + 3.5 = 12.5 s, slow on purpose. It pauses off screen and
@@ -415,10 +420,10 @@
       var it = { host: host, c: c, g: c.getContext('2d'), piece: piece, p: 0, target: 0, W: 0, H: 0 };
       items.push(it);
       var rect = host.getBoundingClientRect();
-      if (reduce || rect.bottom < 0) { it.p = 1; it.done = true; it.loopNow = !reduce && piece.loop; }
+      if (reduce || (rect.bottom < 0 && !piece.timed)) { it.p = 1; it.done = true; it.loopNow = !reduce && piece.loop; }
       else {
         it.from = Math.min(rect.top, vh * 0.92); it.to = vh * 0.3;
-        it.mode = it.from - it.to < vh * 0.22 ? 'once' : 'scroll';
+        it.mode = piece.timed || it.from - it.to < vh * 0.22 ? 'once' : 'scroll';
         if (it.mode === 'scroll') it.target = it.p = scrollTarget(it);
         active.push(it);
       }
@@ -428,9 +433,14 @@
     });
     active.forEach(function (it) {
       if (it.mode !== 'once') return;
-      /* start when it is on screen, which for these is at load */
+      /* start when it is first on screen (at load for the near-top pieces, whenever the
+         reader reaches it for a timed piece). A timed piece also pauses while off screen
+         during its first assembly, then hands over to the loop's own observer. */
       var io = new IntersectionObserver(function (es) {
-        if (es[0].isIntersecting) { io.disconnect(); it.started = true; kick(); }
+        var on = es[0].isIntersecting;
+        if (!it.piece.timed) { if (on) { io.disconnect(); it.started = true; kick(); } return; }
+        if (it.done) { io.disconnect(); return; }
+        it.started = on; if (on) kick();
       });
       io.observe(it.host);
     });

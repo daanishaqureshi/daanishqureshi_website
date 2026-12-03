@@ -1,6 +1,7 @@
 /* One stylesheet for the academic site. Light, one column.
    Motion (his 2026-12-02 rules): each themed band in assets/js/motion.js plays once,
-   driven by the reader's scroll or once at load, and rests. Nothing loops. */
+   driven by the reader's scroll or once at load, and rests. The exception is the Home
+   genome band, which runs on time only (never on scroll) and loops. */
 
 :root {
   --text: #1a1a1a;
