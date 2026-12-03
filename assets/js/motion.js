@@ -8,7 +8,7 @@
    How p moves:
    - the Home genome piece (timed: true) is on time only, never on scroll, on his word
      (1:05 AM 2026-12-03). Its first assembly runs over a fixed few seconds, starting the
-     first time the band is on screen, wherever the page is scrolled, then it loops.
+     first time the band is on screen, wherever the page is scrolled, then it loops forever.
      It pauses while off screen. Scrolling never moves it.
    - every other piece is decided when the page loads. Below the fold: p follows the
      reader's scroll, from where the piece first sits on screen to when it reaches 30%
@@ -47,10 +47,12 @@
     duration: 3.2,
     timed: true,   /* on time, never on scroll (his word, 1:05 AM 2026-12-03) */
     /* The one exception to play-once, on his word (1:56 PM 2026-12-02): after the first
-       assembly it loops. Each cycle: hold the helix, ease back to the point cloud, hold,
-       reassemble. 4 + 3.5 + 1.5 + 3.5 = 12.5 s, slow on purpose. It pauses off screen and
-       in a hidden tab. Reduced motion never starts it. */
-    loop: { hold: 4, apart: 3.5, rest: 1.5, together: 3.5 },
+       assembly it loops forever. Each cycle, on his word (1:15 AM 2026-12-03, "only sit on
+       the helix for like 4 seconds, then go back, and repeat for infinity"): hold the helix
+       4 s, ease back to the point cloud, and reassemble at once, with no pause at the cloud.
+       4 + 3.5 + 3.5 = 11 s. It pauses off screen and in a hidden tab. Reduced motion never
+       starts it. */
+    loop: { hold: 4, apart: 3.5, together: 3.5 },
     init: function (W, H) {
       var r = rng(29), lam = Math.max(110, Math.min(170, W / 4.6)), pts = [[], []], step = W < 480 ? 6 : 5;
       for (var s = 0; s < 2; s++) {
@@ -363,14 +365,13 @@
   }
 
   /* the genome loop: one rAF loop on one canvas, running only while the band is on screen
-     and the tab is visible */
+     and the tab is visible. The clock stops while it is paused, so it resumes mid-cycle. */
   function startLoop(it) {
-    var L = it.piece.loop, T = L.hold + L.apart + L.rest + L.together, t = 0, seen = true, lr = 0, lt = 0;
+    var L = it.piece.loop, T = L.hold + L.apart + L.together, t = 0, seen = true, lr = 0, lt = 0;
     function at(t) {
       if (t < L.hold) return 1;
       t -= L.hold; if (t < L.apart) return 1 - smooth(0, 1, t / L.apart);
-      t -= L.apart; if (t < L.rest) return 0;
-      t -= L.rest; return smooth(0, 1, t / L.together);
+      t -= L.apart; return smooth(0, 1, t / L.together);
     }
     function tick(now) {
       t = (t + Math.min(0.05, (now - lt) / 1000)) % T; lt = now;
